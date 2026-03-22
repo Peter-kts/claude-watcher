@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family, sans-serif);
+  font-size: 12px;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.section {
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128,128,128,0.2));
+  padding: 8px 10px;
+  flex-shrink: 0;
+}
+
+.section-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-badge {
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  border-radius: 10px;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* ── Next Action ── */
+.next-action {
+  padding: 8px 10px;
+  transition: background 0.2s;
+}
+
+.next-action.active {
+  background: rgba(255, 180, 0, 0.07);
+  border-left: 2px solid #f0a500;
+  padding-left: 8px;
+}
+
+.next-action .tool-name {
+  font-weight: 600;
+  color: var(--vscode-symbolIcon-functionForeground, #dcdcaa);
+  margin-right: 4px;
+}
+
+.next-action .file-path {
+  font-family: var(--vscode-editor-font-family, monospace);
+  color: var(--vscode-textLink-foreground, #4ec9b0);
+}
+
+.next-action .reason {
+  color: var(--vscode-descriptionForeground);
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.idle {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+/* ── Active Files ── */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.file-btn {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  padding: 2px 0;
+  text-align: left;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-btn:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ec9b0;
+  flex-shrink: 0;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.check {
+  color: var(--vscode-gitDecoration-addedResourceForeground, #4ec9b0);
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* ── Dependencies ── */
+.dep-section {
+  overflow: hidden;
+}
+
+.dep-filename {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  color: var(--vscode-textLink-foreground, #4ec9b0);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dep-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 3px;
+  gap: 4px;
+}
+
+.dep-label {
+  color: var(--vscode-descriptionForeground);
+  flex-shrink: 0;
+  font-size: 10px;
+  padding-top: 1px;
+  min-width: 60px;
+}
+
+.dep-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.dep-btn {
+  background: none;
+  border: none;
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 10px;
+  padding: 0;
+}
+
+.dep-btn:hover {
+  color: var(--vscode-textLink-activeForeground);
+  text-decoration: underline;
+}
+
+.dep-none {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+  font-size: 10px;
+}
+
+/* ── Change Log ── */
+.changelog-section {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-bottom: none;
+}
+
+.changelog {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 10px 8px;
+}
+
+.log-entry {
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128,128,128,0.1));
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-header {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.log-time {
+  color: var(--vscode-descriptionForeground);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.log-tool {
+  font-weight: 600;
+  font-size: 10px;
+  color: var(--vscode-symbolIcon-functionForeground, #dcdcaa);
+  flex-shrink: 0;
+}
+
+.log-file {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 10px;
+  color: var(--vscode-textLink-foreground, #4ec9b0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-summary {
+  color: var(--vscode-descriptionForeground);
+  font-size: 10px;
+  margin-top: 1px;
+  padding-left: 2px;
+}
+
+/* ── Placeholder ── */
+.placeholder {
+  padding: 16px 10px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.placeholder p {
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.placeholder code {
+  font-family: var(--vscode-editor-font-family, monospace);
+  background: var(--vscode-textCodeBlock-background);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 11px;
+}
